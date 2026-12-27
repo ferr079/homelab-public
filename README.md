@@ -1,6 +1,6 @@
 # homelab-public
 
-> Architecture and design notes for a fully self-hosted homelab — **4 Proxmox nodes, 59 LXC containers, not a single paid cloud service.**
+> Architecture and design notes for a fully self-hosted homelab — **4 Proxmox nodes, 57 LXC containers, not a single paid cloud service.**
 
 This repository documents *how* the homelab is built and *why* each component was chosen. No secrets, no internal addresses — just the architecture, the trade-offs, and the reasoning. The infrastructure itself runs privately; this is the public design record.
 
@@ -85,7 +85,7 @@ No trendy stacks. Each tool solves a concrete problem. Here is what was chosen, 
 
 AI is kept where it adds judgment, plain automation where work repeats:
 
-- **Hermes** (NousResearch agent, MiniMax via LiteLLM) — Telegram correspondent, self-improving, runs doc-reconciliation and tech-watch cron chains
+- **Hermes** (NousResearch agent) — resident in its own container, runs on a schedule: a nightly tech-watch digest published to the internal wiki with a push notification, and a morning radar that opens an issue when a site dependency has an upgrade
 - **Dagu** — scheduled ops DAGs (backups, audits, metrics push)
 - **Native alerting** — Beszel / Wazuh / CrowdSec → ntfy, no agent middleman
 
